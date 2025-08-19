@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Life LOL - Life Expectancy Calculator (No Guarantees!)</title>
+</head>
+
+<body>
+
+    <h1>Life LOL: Calculate How Long You've Got (Maybe!)</h1>
+    <p>Disclaimer: This is just for fun. We're not psychic (yet!). Don't blame us if you live way longer or shorter!</p>
+
+    <form>
+        <fieldset>
+            <legend>Enter Your Info:</legend>
+
+            <!-- Profile Picture Upload -->
+            <label for="profilePicture">Upload Your Spirit Animal (Pic):</label>
+            <input type="file" id="profilePicture" name="profilePicture" accept="image/*">
+            <br>
+
+            <img id="previewImage" src="#" alt="Will be displayed after upload" width="50" height="60"
+                style="display:none;">
+            <br><br>
+
+            <label for="name">Name (So We Know Who to Haunt Later):</label>
+            <input type="text" id="name" name="name" placeholder="Enter you name" maxlength="50"><br><br>
+
+            <label for="birthdate">Birthdate (The Day the Chaos Started!):</label>
+            <input type="date" id="birthdate" name="birthdate" value=""><br><br>
+
+            <label for="gender">Gender (For Statistical Fun!):</label>
+            <select id="gender" name="gender">
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="not_saying">Prefer not to say (Mysterious!)</option>
+            </select><br><br>
+
+            <label for="smoking">Smoking Habits (Be Honest, Death is Judging!):</label>
+            <div>
+                <input type="radio" id="never" name="smoking" value="never" checked>
+                <label for="never">Never (Goody Two-Shoes!)</label><br>
+
+                <input type="radio" id="occasional" name="smoking" value="occasional">
+                <label for="occasional">Occasionally (A Social Smoker!)</label><br>
+
+                <input type="radio" id="regular" name="smoking" value="regular">
+                <label for="regular">Regularly (You Rebel, You!)</label>
+            </div><br>
+
+            <label for="exercise">Exercise frequency (tell us truthfully)</label>
+            <div>
+                <input type="checkbox" id="extreme" name="exercise" value="extreme">
+                <label for="extreme">Extreme (a fitness person?)</label><br>
+
+                <input type="checkbox" id="some" name="exercise" value="some">
+                <label for="some">Sometimes (a little will do!)</label><br>
+
+                <input type="checkbox" id="never" name="exercise" value="never">
+                <label for="never">Never (uh oh!)</label>
+            </div><br>
+
+            <label for="textarea">Random thoughts you would like to share:</label>
+            <textarea id="textarea" name="textarea" rows="4" cols="50" placeholder="Write on..."></textarea> <br><br>
+
+            <button type="submit">Calculate My (Likely Grim) Fate!</button>
+            <button type="reset">Start Over (Maybe Change the Answers!)</button>
+        </fieldset>
+    </form>
+
+    <script>
+        const profilePictureInput = document.getElementById('profilePicture');
+        const previewImage = document.getElementById('previewImage');
+
+        profilePictureInput.addEventListener('change', function () {
+            const file = this.files[0];
+
+            if (file) {
+                const reader = new FileReader();
+
+                reader.addEventListener("load", function () {
+                    // convert image file to base64 string
+                    previewImage.src = reader.result;
+                    previewImage.style.display = "block";
+                }, false);
+
+                reader.readAsDataURL(file);
+            } else {
+                previewImage.src = "#";
+                previewImage.style.display = "none";
+            }
+        });
+    </script>
+
+</body>
+
+</html>
